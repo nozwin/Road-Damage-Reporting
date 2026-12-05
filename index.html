@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road Damage Reporting System</title>
+  <!-- Link to the CSS file (design) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== MENU BAR ========== -->
+  <div class="menu">
+    <h2>Road Damage Reporting</h2>
+    <div>
+      <button id="nHome"     onclick="showPage('pHome')">Home</button>
+      <button id="nLogin"    onclick="showPage('pLogin')">Login</button>
+      <button id="nRegister" onclick="showPage('pRegister')">Register</button>
+      <button id="nReport"   onclick="showPage('pReport')">Report Damage</button>
+      <button id="nMine"     onclick="showPage('pMine')">My Reports</button>
+      <button id="nAdmin"    onclick="showPage('pAdmin')">Admin Panel</button>
+      <button id="nAlerts"   onclick="showPage('pAlerts')">Notifications</button>
+      <button id="nLogout"   onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- ========== HOME PAGE ========== -->
+  <div class="page" id="pHome">
+    <div class="box">
+      <h1>Report road damage. Get it fixed.</h1>
+      <p>Report potholes, cracks and damaged roads. Track your complaint until it is repaired.</p>
+      <p><b>Total reports: <span id="totalCount">0</span></b></p>
+    </div>
+  </div>
+
+  <!-- ========== LOGIN PAGE ========== -->
+  <div class="page" id="pLogin">
+    <div class="box">
+      <h2>Login</h2>
+      Email: <input type="text" id="loginEmail">
+      Password: <input type="password" id="loginPass">
+      <button onclick="login()">Login</button>
+      <p>Admin: admin@city.gov / admin123</p>
+    </div>
+  </div>
+
+  <!-- ========== REGISTER PAGE ========== -->
+  <div class="page" id="pRegister">
+    <div class="box">
+      <h2>Register</h2>
+      Name: <input type="text" id="regName">
+      Email: <input type="text" id="regEmail">
+      Password: <input type="password" id="regPass">
+      <button onclick="register()">Register</button>
+    </div>
+  </div>
+
+  <!-- ========== REPORT DAMAGE PAGE ========== -->
+  <div class="page" id="pReport">
+    <div class="box">
+      <h2>Report Road Damage</h2>
+      Type of damage:
+      <select id="repType">
+        <option>Pothole</option>
+        <option>Crack</option>
+        <option>Damaged street</option>
+        <option>Other</option>
+      </select>
+      Description: <textarea id="repDesc"></textarea>
+      Location: <input type="text" id="repLocation" placeholder="Street / area name">
+      <button onclick="getLocation()">Use my GPS location</button>
+      Photo: <input type="file" id="repPhoto" accept="image/*" onchange="readPhoto()">
+      <img id="preview" width="150">
+      <br><button onclick="submitReport()">Submit Report</button>
+    </div>
+  </div>
+
+  <!-- ========== MY REPORTS PAGE ========== -->
+  <div class="page" id="pMine">
+    <h2>My Reports</h2>
+    <div id="myList"></div>
+  </div>
+
+  <!-- ========== ADMIN PAGE ========== -->
+  <div class="page" id="pAdmin">
+    <h2>Admin Dashboard</h2>
+    <div class="box" id="stats"></div>
+    <div id="adminList"></div>
+  </div>
+
+  <!-- ========== NOTIFICATIONS PAGE ========== -->
+  <div class="page" id="pAlerts">
+    <h2>Notifications</h2>
+    <div id="alertList"></div>
+  </div>
+
+  <!-- Link to the JavaScript file (logic) -->
+  <script src="script.js"></script>
+</body>
+</html>

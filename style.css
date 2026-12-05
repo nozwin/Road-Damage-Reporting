@@ -1,0 +1,62 @@
+/* ===== Whole page ===== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  margin: 0;
+}
+
+/* ===== Menu bar at the top ===== */
+.menu {
+  background-color: #222;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+.menu button {
+  background-color: orange;
+  color: black;
+  border: none;
+  padding: 8px 12px;
+  margin: 3px;
+  cursor: pointer;
+}
+
+/* ===== Pages: hidden by default, JavaScript shows one ===== */
+.page {
+  display: none;
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+/* ===== White boxes ===== */
+.box {
+  background-color: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ===== Form fields ===== */
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0 12px 0;
+  box-sizing: border-box;
+}
+.box button {
+  background-color: orange;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+/* ===== Status colours ===== */
+.Pending     { color: gray; }
+.InProgress  { color: darkorange; }
+.Resolved    { color: green; }
+
+/* ===== Report photo ===== */
+.box img { max-width: 100%; }
